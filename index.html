@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OG Alaja Edifice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine-dark:#F6F6F6;
+    --wine-mid:#FFFFFF;
+    --wine-soft:#EFEFEF;
+    --gold:#000000;
+    --gold-soft:#555555;
+    --emerald:#000000;
+    --cream:#000000;
+    --coral:#000000;
+    --line: rgba(0,0,0,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--wine-dark);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    padding:48px 20px 80px;
+  }
+  .wrap{max-width:720px;margin:0 auto;}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--coral);
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(34px,6vw,54px);
+    line-height:1.05;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--gold-soft);
+  }
+  .sub{
+    font-size:15px;
+    color:rgba(0,0,0,0.62);
+    max-width:46ch;
+    line-height:1.55;
+    margin:0 0 36px;
+  }
+
+  /* --- Signature: the gauge --- */
+  .gauge-card{
+    background:var(--wine-mid);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:28px 26px 24px;
+    margin-bottom:32px;
+  }
+  .gauge-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .raised{
+    font-family:'Space Mono',monospace;
+    font-size:clamp(26px,5vw,34px);
+    font-weight:700;
+    color:var(--cream);
+  }
+  .goal-line{
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    color:rgba(0,0,0,0.55);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .goal-edit-btn{
+    background:none;border:none;color:var(--gold-soft);
+    font-family:'Space Mono',monospace;font-size:12px;
+    cursor:pointer;text-decoration:underline;
+    text-underline-offset:3px;padding:2px;
+  }
+  .goal-edit-btn:hover{color:var(--gold);}
+
+  .gauge-track{
+    position:relative;
+    height:34px;
+    border-radius:17px;
+    background:var(--wine-soft);
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .gauge-fill{
+    height:100%;
+    border-radius:17px;
+    background:#000000;
+    transition:width 0.7s cubic-bezier(.4,1.4,.6,1);
+    position:relative;
+    min-width:0;
+  }
+  .gauge-status{
+    margin-top:12px;
+    font-size:14px;
+    color:var(--gold-soft);
+    font-family:'Fraunces',serif;
+    font-style:italic;
+  }
+
+  /* --- Contributors list --- */
+  .lb-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:14px;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .lb-title{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    font-weight:600;
+    margin:0;
+  }
+  .lb-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .lb-count{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    color:rgba(0,0,0,0.5);
+  }
+  .add-contributor-btn{
+    background:none;border:none;color:var(--gold-soft);
+    font-family:'Space Mono',monospace;font-size:12px;
+    cursor:pointer;text-decoration:underline;
+    text-underline-offset:3px;padding:2px;
+  }
+  .add-contributor-btn:hover{color:var(--gold);}
+  .lb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .lb-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--wine-mid);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+  }
+  .lb-row.paid{border-color:rgba(0,0,0,0.35);background:var(--wine-soft);}
+  .lb-body{flex:1;min-width:0;}
+  .lb-name{
+    font-weight:600;
+    font-size:14.5px;
+    margin-bottom:4px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .lb-status{
+    font-family:'Space Mono',monospace;
+    font-size:12.5px;
+    color:rgba(0,0,0,0.55);
+  }
+  .lb-status.is-paid{color:#000000;font-weight:700;}
+  .update-btn{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--cream);
+    border-radius:8px;
+    padding:8px 14px;
+    font-size:12.5px;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .update-btn:hover{border-color:var(--gold);background:rgba(0,0,0,0.05);}
+  .update-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+  footer{
+    margin-top:40px;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    color:rgba(0,0,0,0.35);
+    text-align:center;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .gauge-fill{transition:none;}
+  }
+  @media (max-width:480px){
+    .update-btn{padding:8px 10px;font-size:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Detty December · Squad Fund</div>
+  <h1>OG Alaja <em>Edifice</em></h1>
+  <p class="sub">Track who's paid, how much, and what's still outstanding.</p>
+
+  <div class="gauge-card">
+    <div class="gauge-top">
+      <div class="raised" id="raised-amount">₦0</div>
+      <div class="goal-line">
+        <span>of <span id="goal-display">₦1,000,000</span> goal</span>
+        <button class="goal-edit-btn" id="goal-edit-btn" type="button">edit</button>
+      </div>
+    </div>
+    <div class="gauge-track">
+      <div class="gauge-fill" id="gauge-fill" style="width:0%"></div>
+    </div>
+    <div class="gauge-status" id="gauge-status">Fund dey empty for now. Somebody kick it off?</div>
+  </div>
+
+  <div class="lb-header">
+    <h2 class="lb-title">Contributors</h2>
+    <div class="lb-right">
+      <span class="lb-count" id="lb-count">0 people</span>
+      <button class="add-contributor-btn" id="add-contributor-btn" type="button">+ add contributor</button>
+    </div>
+  </div>
+  <ul class="lb-list" id="lb-list"></ul>
+
+  <footer>Shared with everyone who opens this page · amounts in Naira (₦)</footer>
+</div>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'og-alaja-edifice-fund';
+  const DEFAULT_GOAL = 1000000;
+  const DEFAULT_CONTRIBUTORS = [
+    { name: 'Bolu', amount: 0, note: '' },
+    { name: 'Wasiu', amount: 0, note: '' },
+    { name: 'Muhiz', amount: 0, note: '' },
+    { name: 'Sdq', amount: 0, note: '' },
+    { name: 'Afeez', amount: 0, note: '' },
+    { name: 'Mag', amount: 0, note: '' },
+    { name: 'Derrick', amount: 0, note: '' },
+    { name: 'Chinedu', amount: 0, note: '' },
+    { name: 'Desmond', amount: 0, note: '' },
+    { name: 'Buchi', amount: 0, note: '' },
+    { name: 'Khally', amount: 0, note: '' },
+    { name: 'Tobi', amount: 0, note: '' },
+    { name: 'Lateef', amount: 50000, note: 'To balance 50k' },
+    { name: 'Sannusi Airforce', amount: 0, note: '' }
+  ];
+  let state = { goal: DEFAULT_GOAL, entries: DEFAULT_CONTRIBUTORS.map(e=>({...e})) };
+
+  const raisedEl = document.getElementById('raised-amount');
+  const goalDisplayEl = document.getElementById('goal-display');
+  const goalEditBtn = document.getElementById('goal-edit-btn');
+  const gaugeFill = document.getElementById('gauge-fill');
+  const gaugeStatus = document.getElementById('gauge-status');
+  const lbList = document.getElementById('lb-list');
+  const lbCount = document.getElementById('lb-count');
+  const addContributorBtn = document.getElementById('add-contributor-btn');
+
+  function fmtNaira(n){
+    return '₦' + Math.round(n).toLocaleString('en-NG');
+  }
+
+  function statusForPct(pct, total){
+    if(total <= 0) return "Fund dey empty for now. Somebody kick it off?";
+    if(pct < 20) return "We don start o. Still dry small.";
+    if(pct < 50) return "We dey manage, e go better.";
+    if(pct < 80) return "It's giving owambe energy already.";
+    if(pct < 100) return "Almost there — small push remaining!";
+    if(pct === 100) return "Goal reached! Turn up don activate.";
+    return "Overflowing! Extra jollof unlocked.";
+  }
+
+  function statusText(entry){
+    if(entry.amount > 0 && entry.note) return `Paid ${fmtNaira(entry.amount)} (${entry.note})`;
+    if(entry.amount > 0) return `Paid ${fmtNaira(entry.amount)}`;
+    if(entry.note) return entry.note;
+    return '-';
+  }
+
+  async function load(){
+    try{
+      const res = await window.storage.get(STORAGE_KEY, true);
+      if(res && res.value){
+        const parsed = JSON.parse(res.value);
+        if(parsed && typeof parsed === 'object'){
+          const savedGoal = typeof parsed.goal === 'number' ? parsed.goal : DEFAULT_GOAL;
+          state = {
+            goal: savedGoal === 500000 ? DEFAULT_GOAL : savedGoal,
+            entries: Array.isArray(parsed.entries) && parsed.entries.length ? parsed.entries : DEFAULT_CONTRIBUTORS.map(e=>({...e}))
+          };
+        }
+      } else {
+        await save();
+      }
+    }catch(e){
+      await save();
+    }
+    render();
+  }
+
+  async function save(){
+    try{
+      await window.storage.set(STORAGE_KEY, JSON.stringify(state), true);
+    }catch(e){
+      // best effort
+    }
+  }
+
+  function render(){
+    const total = state.entries.reduce((s,e)=>s+(e.amount||0),0);
+    const goal = state.goal || DEFAULT_GOAL;
+    const pct = goal > 0 ? (total/goal)*100 : 0;
+    const visualPct = Math.min(100, Math.max(0, pct));
+
+    raisedEl.textContent = fmtNaira(total);
+    goalDisplayEl.textContent = fmtNaira(goal);
+    gaugeFill.style.width = visualPct + '%';
+    gaugeStatus.textContent = statusForPct(pct, total);
+
+    lbCount.textContent = state.entries.length + (state.entries.length===1 ? ' person' : ' people');
+    lbList.innerHTML = '';
+
+    state.entries.forEach((entry, idx)=>{
+      const paid = entry.amount > 0;
+      const li = document.createElement('li');
+      li.className = 'lb-row' + (paid ? ' paid' : '');
+      li.innerHTML = `
+        <div class="lb-body">
+          <div class="lb-name">${escapeHtml(entry.name)}</div>
+          <div class="lb-status ${paid?'is-paid':''}">${escapeHtml(statusText(entry))}</div>
+        </div>
+        <button class="update-btn" data-idx="${idx}" type="button">Update</button>
+      `;
+      lbList.appendChild(li);
+    });
+  }
+
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  lbList.addEventListener('click', async function(e){
+    const btn = e.target.closest('.update-btn');
+    if(!btn) return;
+    const idx = parseInt(btn.dataset.idx, 10);
+    const entry = state.entries[idx];
+    if(!entry) return;
+
+    const amtInput = prompt(`Amount paid by ${entry.name} (₦):`, entry.amount || 0);
+    if(amtInput === null) return;
+    const amt = parseFloat(amtInput);
+    if(isNaN(amt) || amt < 0){
+      alert('Enter a valid amount (0 or more).');
+      return;
+    }
+    const noteInput = prompt(`Note for ${entry.name} (optional, e.g. "to balance 50k"):`, entry.note || '');
+    if(noteInput === null) return;
+
+    entry.amount = amt;
+    entry.note = noteInput.trim();
+    render();
+    await save();
+  });
+
+  addContributorBtn.addEventListener('click', async function(){
+    const name = prompt('Contributor name:');
+    if(!name || !name.trim()) return;
+    state.entries.push({ name: name.trim(), amount: 0, note: '' });
+    render();
+    await save();
+  });
+
+  goalEditBtn.addEventListener('click', async function(){
+    const current = state.goal || DEFAULT_GOAL;
+    const input = prompt('Set the fund goal (₦):', current);
+    if(input === null) return;
+    const val = parseFloat(input);
+    if(!val || val <= 0){
+      alert('Enter a valid amount above zero.');
+      return;
+    }
+    state.goal = val;
+    render();
+    await save();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
